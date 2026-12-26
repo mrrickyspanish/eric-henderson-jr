@@ -11,7 +11,7 @@ export const athlete = {
   city: "Chicago",
   jersey: "5",
   height: "5'10\"",
-  weight: "160 lbs",
+  weight: "155 lbs",
 };
 
 // Drop a file in /public and put its path here, e.g. "/eric-hero.jpg".
