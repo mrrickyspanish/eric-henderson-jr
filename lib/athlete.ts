@@ -1,0 +1,73 @@
+// Everything on the site that changes lives here. Update this file, push, done.
+
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://eric-henderson-jr.vercel.app";
+
+export const athlete = {
+  name: "Eric Henderson Jr.",
+  position: "Running back",
+  classYear: 2028,
+  school: "Bulls College Prep",
+  city: "Chicago",
+  jersey: "5",
+  height: "5'10\"",
+  weight: "160 lbs",
+};
+
+// Drop a file in /public and put its path here, e.g. "/eric-hero.jpg".
+// The hero switches to the photo layout by itself.
+export const heroPhoto: string | null = null;
+
+export const hudlUrl = "https://www.hudl.com/profile/24342440/Eric-Henderson";
+export const maxprepsUrl =
+  "https://www.maxpreps.com/il/chicago/bulls-college-prep-bulls/athletes/eric-henderson/?careerid=60tptpil8soh1";
+
+// Source: MaxPreps, entered by the coach, updated Nov 11, 2026.
+export const season = {
+  label: "2026 junior season",
+  touchdowns: 12,
+  receivingYards: 75,
+};
+
+export type Game = {
+  date: string;
+  opponent: string;
+  carries: number;
+  yards: number;
+};
+
+export const games: Game[] = [
+  { date: "Aug 20", opponent: "Chicago Hope", carries: 12, yards: 102 },
+  { date: "Aug 28", opponent: "Shepard", carries: 9, yards: 156 },
+  { date: "Sep 4", opponent: "Roxana", carries: 17, yards: 141 },
+  { date: "Sep 10", opponent: "Amundsen", carries: 12, yards: 126 },
+  { date: "Sep 19", opponent: "Lane Tech", carries: 8, yards: 114 },
+  { date: "Sep 24", opponent: "Lincoln Park", carries: 19, yards: 100 },
+  { date: "Oct 1", opponent: "Whitney Young", carries: 21, yards: 234 },
+  { date: "Oct 10", opponent: "Kenwood", carries: 13, yards: 76 },
+  { date: "Oct 16", opponent: "Taft", carries: 21, yards: 220 },
+];
+
+// Totals are computed so they can never disagree with the game log.
+export const totals = {
+  yards: games.reduce((n, g) => n + g.yards, 0),
+  carries: games.reduce((n, g) => n + g.carries, 0),
+  hundredGames: games.filter((g) => g.yards >= 100).length,
+  games: games.length,
+};
+
+export const offers = [
+  { school: "Dartmouth", detail: "Ivy League" },
+  { school: "Western Kentucky", detail: "Conference USA" },
+];
+
+export const press = [
+  {
+    outlet: "Chicago Sun-Times",
+    date: "September 25, 2026",
+    quote:
+      "Even if the first defender is there, I have to break a tackle and make more yards.",
+    link: "https://chicago.suntimes.com/high-school-football/2026/09/24/bulls-prep-football-chicago-lincoln-park",
+    linkText: "Read the Lincoln Park story",
+  },
+];
