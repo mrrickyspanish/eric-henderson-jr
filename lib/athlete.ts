@@ -19,6 +19,12 @@ export const athlete = {
 export const heroPhoto: string | null = null;
 
 export const hudlUrl = "https://www.hudl.com/profile/24342440/Eric-Henderson";
+// Featured reel. To swap it, paste the last part of the new Hudl video link into `id`.
+export const film = {
+  id: "6ac29cc0944ebca53723fd91",
+  title: "Midseason highlights, 2026",
+};
+export const filmEmbedUrl = `https://www.hudl.com/embed/video/3/24342440/${film.id}`;
 export const maxprepsUrl =
   "https://www.maxpreps.com/il/chicago/bulls-college-prep-bulls/athletes/eric-henderson/?careerid=60tptpil8soh1";
 

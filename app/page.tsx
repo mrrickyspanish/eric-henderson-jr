@@ -1,7 +1,7 @@
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 import {
-  athlete, games, heroPhoto, hudlUrl, maxprepsUrl, offers, press, season, totals,
+  athlete, film, filmEmbedUrl, games, heroPhoto, hudlUrl, maxprepsUrl, offers, press, season, totals,
 } from "@/lib/athlete";
 
 const FIELD = 250; // yards across the season chart
@@ -31,7 +31,7 @@ export default function Home() {
               {" "}{athlete.height}, {athlete.weight}.
             </p>
             <div className="actions">
-              <a className="btn btn-white" href={hudlUrl} target="_blank" rel="noopener noreferrer">Watch film on Hudl</a>
+              <a className="btn btn-white" href="#film">Watch film</a>
               <a className="btn btn-line" href="#contact">Contact Eric&rsquo;s family</a>
             </div>
           </div>
@@ -72,6 +72,11 @@ export default function Home() {
 
         <section id="film" className="film">
           <div className="wrap film-grid">
+            <div className="film-player">
+              <h2>{film.title}</h2>
+              <iframe src={filmEmbedUrl} title={`Eric Henderson Jr., ${film.title}`} loading="lazy" allow="fullscreen; picture-in-picture" allowFullScreen />
+              <a className="btn btn-red" href={hudlUrl} target="_blank" rel="noopener noreferrer">See all film on Hudl</a>
+            </div>
             <blockquote>
               <p>&ldquo;{press[0].quote}&rdquo;</p>
               <footer>
@@ -79,7 +84,6 @@ export default function Home() {
                 <a href={press[0].link} target="_blank" rel="noopener noreferrer">{press[0].linkText}</a>
               </footer>
             </blockquote>
-            <a className="btn btn-red" href={hudlUrl} target="_blank" rel="noopener noreferrer">Watch film on Hudl</a>
           </div>
         </section>
 
