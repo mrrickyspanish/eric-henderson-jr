@@ -18,6 +18,12 @@ export const athlete = {
 // The hero switches to the photo layout by itself.
 export const heroPhoto: string | null = null;
 
+// Silent background loop in the hero. Set to null to go back to the number 5.
+export const heroVideo: { src: string; poster: string } | null = {
+  src: "/hero.mp4",
+  poster: "/hero-poster.jpg",
+};
+
 export const hudlUrl = "https://www.hudl.com/profile/24342440/Eric-Henderson";
 // Featured reel. To swap it, paste the last part of the new Hudl video link into `id`.
 export const film = {

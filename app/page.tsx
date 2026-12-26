@@ -1,7 +1,8 @@
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
+import HeroVideo from "@/components/HeroVideo";
 import {
-  athlete, film, filmEmbedUrl, games, heroPhoto, hudlUrl, maxprepsUrl, offers, press, season, totals,
+  athlete, film, filmEmbedUrl, games, heroPhoto, heroVideo, hudlUrl, maxprepsUrl, offers, press, season, totals,
 } from "@/lib/athlete";
 
 const FIELD = 250; // yards across the season chart
@@ -12,14 +13,16 @@ export default function Home() {
     <>
       <a className="skip" href="#season">Skip to season stats</a>
       <main>
-        <section className={heroPhoto ? "hero has-photo" : "hero"}>
+        <section className={heroVideo ? "hero has-video" : heroPhoto ? "hero has-photo" : "hero"}>
           <nav className="nav wrap" aria-label="Page">
             <a href="#season">Season</a>
             <a href="#film">Film</a>
             <a href="#offers">Offers</a>
             <a href="#contact">Contact</a>
           </nav>
-          {heroPhoto ? (
+          {heroVideo ? (
+            <HeroVideo {...heroVideo} />
+          ) : heroPhoto ? (
             <Image src={heroPhoto} alt={athlete.name} fill priority className="hero-photo" />
           ) : (
             <span className="hero-number" aria-hidden="true">{athlete.jersey}</span>
