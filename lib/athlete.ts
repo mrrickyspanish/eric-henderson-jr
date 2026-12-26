@@ -10,7 +10,7 @@ export const athlete = {
   school: "Bulls College Prep",
   city: "Chicago",
   jersey: "5",
-  height: "5'10\"",
+  height: "5'9\"",
   weight: "155 lbs",
 };
 
@@ -58,6 +58,7 @@ export const totals = {
 
 export const offers = [
   { school: "Dartmouth", detail: "Ivy League" },
+  { school: "Memphis", detail: "American Conference" },
   { school: "Western Kentucky", detail: "Conference USA" },
 ];
 
