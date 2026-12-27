@@ -34,6 +34,16 @@ export const cutout = {
   alt: "Eric Henderson Jr. smiling under his helmet in his black number 5 Bulls jersey",
 };
 
+// Photos from his family, shown after the bio. The first one is the big one.
+export const offField = [
+  { src: "/eric-helicopter.jpg", width: 1080, height: 1300, caption: "",
+    alt: "Eric Henderson Jr. in full red uniform and helmet, flexing in the open door of a red helicopter" },
+  { src: "/eric-carnell-tate.jpg", width: 850, height: 780, caption: "With NFL receiver Carnell Tate",
+    alt: "Eric Henderson Jr. in a Bulls Prep shirt standing next to Carnell Tate" },
+  { src: "/eric-backpack.jpg", width: 570, height: 523, caption: "",
+    alt: "Eric Henderson Jr. smiling outside with his backpack on" },
+];
+
 // Silent background loop in the hero. Set to null to go back to the number 5.
 export const heroVideo: { src: string; poster: string } | null = {
   src: "/hero.mp4",

@@ -7,7 +7,7 @@ import { getStories } from "@/lib/news";
 import SeasonChart from "@/components/SeasonChart";
 import HeroVideo from "@/components/HeroVideo";
 import {
-  athlete, cutout, facts, film, games, hudlEmbed, heroPhoto, heroVideo, hudlUrl, maxprepsUrl, offers, portrait, press, season, totals,
+  athlete, cutout, facts, film, games, hudlEmbed, heroPhoto, heroVideo, hudlUrl, maxprepsUrl, offField, offers, portrait, press, season, totals,
 } from "@/lib/athlete";
 
 const yardsAgainst = (opponent: string) => games.find((g) => g.opponent === opponent)?.yards;
@@ -98,6 +98,19 @@ export default async function Home() {
                 ))}
               </dl>
             </div>
+          </div>
+        </section>
+
+        <section className="off">
+          <div className="off-grid">
+            <h2>Off the field</h2>
+            {offField.map((ph, i) => (
+              <figure key={ph.src}>
+                <Image src={ph.src} width={ph.width} height={ph.height} alt={ph.alt}
+                  sizes={i ? "(min-width: 760px) 38vw, 100vw" : "(min-width: 760px) 58vw, 100vw"} />
+                {ph.caption && <figcaption>{ph.caption}</figcaption>}
+              </figure>
+            ))}
           </div>
         </section>
 

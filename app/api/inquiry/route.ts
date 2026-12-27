@@ -3,6 +3,9 @@ import { Resend } from "resend";
 
 export const runtime = "nodejs";
 
+// Creative Eye gets a copy of every message, whoever else is on the list.
+const ALWAYS_COPY = "contact@creativeeyestudios.com";
+
 const KINDS = ["College coach", "Brand or NIL", "Media"];
 const clean = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
 const oneLine = (v: string) => v.replace(/[\r\n]+/g, " ");
@@ -26,14 +29,16 @@ export async function POST(req: NextRequest) {
   }
 
   // INQUIRY_TO: comma-separated family inboxes. INQUIRY_FROM: sender on a domain verified in Resend.
-  const to = (process.env.INQUIRY_TO || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const family = (process.env.INQUIRY_TO || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const to = family.length ? family : [ALWAYS_COPY];
+  const cc = family.length ? [ALWAYS_COPY] : undefined;
   const from = process.env.INQUIRY_FROM;
   const key = process.env.RESEND_API_KEY;
   const failed = () =>
     NextResponse.json({ ok: false, error: "Your message was not sent. Try again in a few minutes." }, { status: 502 });
 
-  if (!to.length || !from || !key) {
-    console.error("Inquiry email is not configured: set INQUIRY_TO, INQUIRY_FROM and RESEND_API_KEY.");
+  if (!from || !key) {
+    console.error("Inquiry email is not configured: set INQUIRY_FROM and RESEND_API_KEY.");
     return failed();
   }
 
@@ -41,6 +46,7 @@ export async function POST(req: NextRequest) {
     const { error } = await new Resend(key).emails.send({
       from,
       to,
+      cc,
       replyTo: email,
       subject: `${kind}: ${organization} (${name}) about Eric Henderson Jr.`,
       text: [
