@@ -20,18 +20,18 @@ export const heroPhoto: string | null = null;
 
 // Portrait in the About section. Replace the file in /public to swap it.
 export const portrait = {
-  src: "/eric-smile.jpg",
-  width: 890,
-  height: 1157,
-  alt: "Eric Henderson Jr. smiling under his helmet in his black number 5 Bulls jersey",
+  src: "/eric-portrait.jpg",
+  width: 770,
+  height: 1000,
+  alt: "Eric Henderson Jr. on the sideline in his red number 5 Bulls jersey, helmet pushed up",
 };
 
 // Transparent cutout that stands behind the season reel.
 export const cutout = {
-  src: "/eric-cutout.webp",
-  width: 860,
-  height: 1298,
-  alt: "Eric Henderson Jr. in his number 5 Bulls jersey, helmet pushed up",
+  src: "/eric-smile-cutout.webp",
+  width: 608,
+  height: 1281,
+  alt: "Eric Henderson Jr. smiling under his helmet in his black number 5 Bulls jersey",
 };
 
 // Silent background loop in the hero. Set to null to go back to the number 5.
