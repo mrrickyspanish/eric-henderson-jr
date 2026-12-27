@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 
 const kinds = ["College coach", "Brand or NIL", "Media"] as const;
 
@@ -8,6 +8,9 @@ export default function ContactForm() {
   const [kind, setKind] = useState<string>(kinds[0]);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
+  // Send stays off until the page code has loaded. Before that, a tap would reload the page and lose the message.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -53,7 +56,7 @@ export default function ContactForm() {
       <label>Message<textarea name="message" rows={4} required maxLength={4000} /></label>
       <input className="trap" name="fax_number" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {state === "error" && <p className="err" role="alert">{error}</p>}
-      <button className="btn btn-white" disabled={state === "sending"}>
+      <button className="btn btn-white" disabled={!ready || state === "sending"}>
         {state === "sending" ? "Sending" : "Send message"}
       </button>
     </form>
