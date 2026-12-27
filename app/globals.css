@@ -118,6 +118,12 @@ h1 { font-size:clamp(5rem,17.5vw,15.5rem); line-height:.8; }
 .film { --f:max(.62vw,min(1vw,calc((100svh - 50.7vw - 72px)/82))); position:relative; isolation:isolate; overflow:hidden; padding:0; }
 .film-stage h2 { position:static; font-size:calc(var(--f)*13.4); line-height:.92; }
 .film-stage .year { position:absolute; z-index:0; top:calc(var(--f)*9); left:4vw; font-size:calc(var(--f)*37.5); line-height:.75; color:var(--red); }
+/* Footage inside the number: the mask is the exact shape of 2026 with clear space on all sides. */
+.year-film { display:block; position:relative; isolation:isolate; overflow:hidden; width:1.9233em; aspect-ratio:1154/516; margin:-.02em 0 0 -.02em; background:var(--red);
+  -webkit-mask:url(/year-mask.png) 0 0/100% 100% no-repeat; mask:url(/year-mask.png) 0 0/100% 100% no-repeat; }
+.year-film video { width:100%; height:100%; object-fit:cover; object-position:50% 40%; filter:grayscale(1) contrast(1.4) brightness(1.15); }
+.year-film::before,.year-film::after { content:""; position:absolute; inset:0; z-index:1; background:#f01a50; mix-blend-mode:multiply; }
+.year-film::after { background:#7d0b29; mix-blend-mode:lighten; }
 .film-stage .what { position:absolute; z-index:2; top:calc(var(--f)*43); left:5vw; width:min-content; }
 .cutout { position:absolute; z-index:1; top:calc(var(--f)*5.5); right:0; height:calc(var(--f)*93); width:auto; max-width:none; -webkit-mask-image:linear-gradient(#000 74%,transparent 90%); mask-image:linear-gradient(#000 74%,transparent 90%); }
 .film-front { position:relative; z-index:3; margin:calc(var(--f)*82) calc(5vw - clamp(20px,4vw,48px)) 0; }

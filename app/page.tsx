@@ -1,5 +1,6 @@
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
+import YearFilm from "@/components/YearFilm";
 import SeasonChart from "@/components/SeasonChart";
 import HeroVideo from "@/components/HeroVideo";
 import {
@@ -47,7 +48,7 @@ export default function Home() {
           <div className="wrap film-stage">
             <Image src={cutout.src} width={cutout.width} height={cutout.height} alt={cutout.alt}
               sizes="(min-width: 640px) 45vw, 65vw" className="cutout" />
-            <h2><span className="year">2026</span> <span className="what">season highlights</span></h2>
+            <h2><span className="year">{heroVideo ? <><span className="sr">2026</span><YearFilm src={heroVideo.src} /></> : "2026"}</span> <span className="what">season highlights</span></h2>
             <div className="film-front">
               <iframe src={hudlEmbed(film.id)} title={`Eric Henderson Jr., ${film.title}`} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
               <a className="film-link" href={hudlUrl} target="_blank" rel="noopener noreferrer">See all film on Hudl</a>
