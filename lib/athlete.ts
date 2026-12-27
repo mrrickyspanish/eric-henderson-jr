@@ -1,7 +1,7 @@
 // Everything on the site that changes lives here. Update this file, push, done.
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://eric-henderson-jr.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://erichendersonjr.com";
 
 export const athlete = {
   name: "Eric Henderson Jr.",
