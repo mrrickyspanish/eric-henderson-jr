@@ -70,8 +70,9 @@ revoke all on function ehj_private.who(text) from public, anon, authenticated;
 revoke all on function public.ehj_news_queue(text), public.ehj_news_add(text,text,text,text,text,date), public.ehj_news_decide(text,uuid,text,text), public.ehj_news_found(text,jsonb) from public, authenticated;
 grant execute on function public.ehj_news_queue(text), public.ehj_news_add(text,text,text,text,text,date), public.ehj_news_decide(text,uuid,text,text), public.ehj_news_found(text,jsonb) to anon;
 
--- Stories found so far. Only the Sun-Times story, already quoted on the site, starts approved.
+-- Stories found so far. The Tribune and Sun-Times stories start approved.
 insert into public.ehj_news (type,title,source,url,published_on,status,added_by,decided_by,decided_at) values
+ ('press','As Eric Henderson tries to ‘make a name’ for Bulls Prep, Carnell Tate gives Division I prospect hope for more','Chicago Tribune','https://www.chicagotribune.com/2026/10/08/high-school-football-chicago-bulls-prep-eric-henderson/','2026-10-08','approved','RJ','RJ',now()),
  ('press','Bulls Prep''s young defense grows up in win against Lincoln Park','Chicago Sun-Times','https://chicago.suntimes.com/high-school-football/2026/09/24/bulls-prep-football-chicago-lincoln-park','2026-09-25','approved','RJ','RJ',now()),
  ('press','Eric Henderson leads Bulls College Prep to win','MaxPreps','https://www.maxpreps.com/news/WKTZ-vzCDkKWsWvzcMYR3g/football-recap-eric-henderson-leads-bulls-college-prep-to-win.htm','2026-10-18','pending','Finder',null,null),
  ('press','Eric Henderson game report vs. Taft','MaxPreps','https://www.maxpreps.com/news/IZRc6VXjnkW-hKmEUA_aQQ/eric-henderson-game-report-vs-taft.htm','2026-10-22','pending','Finder',null,null),

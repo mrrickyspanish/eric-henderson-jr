@@ -21,8 +21,11 @@ export async function rpc<T>(fn: string, body: object): Promise<T> {
   return (text ? JSON.parse(text) : null) as T;
 }
 
-// If the database is not connected or not answering, the site still shows the story it quotes.
+// If the database is not connected or not answering, the site still shows these two stories.
 const fallback: Row[] = [{
+  id: "tribune", type: "press", title: "As Eric Henderson tries to ‘make a name’ for Bulls Prep, Carnell Tate gives Division I prospect hope for more",
+  source: "Chicago Tribune", url: "https://www.chicagotribune.com/2026/10/08/high-school-football-chicago-bulls-prep-eric-henderson/", published_on: "2026-10-08", status: "approved",
+}, {
   id: "sun-times", type: "press", title: "Bulls Prep's young defense grows up in win against Lincoln Park",
   source: press[0].outlet, url: press[0].link, published_on: "2026-09-25", status: "approved",
 }];
