@@ -9,6 +9,7 @@ import {
 
 const yardsAgainst = (opponent: string) => games.find((g) => g.opponent === opponent)?.yards;
 const offerList = new Intl.ListFormat("en-US").format(offers.map((o) => o.school));
+const quoteStart = press[0].quote.slice(0, press[0].quote.lastIndexOf(press[0].pop));
 const num = (n: number) => n.toLocaleString("en-US");
 
 export default function Home() {
@@ -64,7 +65,7 @@ export default function Home() {
             </div>
             <div className="about-quote">
               <blockquote>
-                <p>&ldquo;{press[0].quote}&rdquo;</p>
+                <p>&ldquo;{quoteStart}<span className="pop">{press[0].pop}&rdquo;</span></p>
                 <footer>
                   Eric to the {press[0].outlet}, {press[0].date}.{" "}
                   <a href={press[0].link} target="_blank" rel="noopener noreferrer">{press[0].linkText}</a>

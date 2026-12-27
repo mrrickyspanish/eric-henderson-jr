@@ -57,6 +57,7 @@ h1 { font-size:clamp(5rem,17.5vw,15.5rem); line-height:.8; }
 .about-quote { position:relative; z-index:1; height:var(--photo); margin-top:calc(var(--photo)*-1); display:flex; align-items:flex-end; color:#fff; background:linear-gradient(transparent 40%,rgba(8,12,16,.72) 64%,rgba(8,12,16,.94)); }
 .about-quote blockquote { padding:0 clamp(16px,4vw,40px) 7vw clamp(20px,4vw,48px); }
 .about-quote blockquote p { font-size:min(11.2vw,7.8svh); line-height:.9; max-width:none; text-wrap:balance; }
+.pop { display:block; color:#e2163f; }
 .about-quote footer { margin-top:.6rem; font-size:.875rem; line-height:1.4; text-wrap:pretty; }
 .about-quote footer a { text-decoration:underline; }
 .about-copy { position:relative; z-index:2; background:var(--mist); padding:34px clamp(20px,4vw,48px) 52px; }

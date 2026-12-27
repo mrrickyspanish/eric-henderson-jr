@@ -106,6 +106,8 @@ export const press = [
     date: "September 25, 2026",
     quote:
       "Even if the first defender is there, I\u00a0have to break a tackle and make more yards.",
+    // Words in the quote shown in red. Must match the end of the quote exactly.
+    pop: "more yards.",
     link: "https://chicago.suntimes.com/high-school-football/2026/09/24/bulls-prep-football-chicago-lincoln-park",
     linkText: "Read the Lincoln Park story",
   },
