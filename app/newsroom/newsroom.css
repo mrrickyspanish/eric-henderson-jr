@@ -1,0 +1,19 @@
+.desk { max-width:680px; margin-inline:auto; padding:40px 20px 80px; }
+.desk h1 { font-size:clamp(3.2rem,12vw,5rem); margin-bottom:16px; }
+.desk h2 { font-size:clamp(2rem,7vw,2.6rem); line-height:1; }
+.desk section { margin-top:48px; display:grid; gap:16px; }
+.desk-form { display:grid; gap:16px; }
+.desk label { display:block; font-weight:600; flex:1; min-width:0; }
+.desk input,.desk textarea,.desk select { display:block; width:100%; margin-top:6px; padding:12px 14px; min-height:52px; border:2px solid var(--black); border-radius:0; background:#fff; font:400 1.0625rem/1.35 var(--font-body),sans-serif; }
+.desk-card { display:grid; gap:12px; padding:18px; background:var(--mist); }
+.desk-row { display:flex; gap:12px; }
+.desk-row .btn { flex:1; padding-inline:12px; }
+.desk-line { border-color:var(--black); color:var(--black); background:#fff; }
+.desk-line:hover { background:var(--black); color:#fff; }
+.desk a,.desk-link { text-decoration:underline; }
+.desk-link { font-weight:600; min-height:44px; }
+.desk-note { min-height:1.6em; font-weight:600; }
+.desk-bad { color:#a50b32; font-weight:600; }
+.desk-live { border-top:2px solid var(--black); }
+.desk-live li { display:flex; justify-content:space-between; align-items:center; gap:18px; padding-block:12px; border-bottom:1px solid #cfd4d9; }
+.desk-live span { display:block; color:var(--slate); font-size:1rem; }

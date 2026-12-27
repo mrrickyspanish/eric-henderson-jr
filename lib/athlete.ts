@@ -45,6 +45,7 @@ export const hudlUrl = "https://www.hudl.com/profile/24342440/Eric-Henderson";
 export const film = {
   id: "6aee5a78cb03741bc9b585b3",
   title: "2026 season highlights",
+  posted: "2026-11-08",
 };
 export const hudlEmbed = (id: string) => `https://www.hudl.com/embed/video/3/24342440/${id}`;
 export const maxprepsUrl =
@@ -60,6 +61,7 @@ export const season = {
 export type Game = {
   date: string;
   opponent: string;
+  result?: string;
   carries: number;
   yards: number;
   // Last part of the Hudl video link. Add it and the game becomes playable.
@@ -68,14 +70,14 @@ export type Game = {
 
 export const games: Game[] = [
   { date: "Aug 20", opponent: "Chicago Hope", carries: 12, yards: 102, film: "6a8b7caadd16380e190f98d7" },
-  { date: "Aug 28", opponent: "Shepard", carries: 9, yards: 156, film: "6a941f8ee945d1cb43e14539" },
-  { date: "Sep 4", opponent: "Roxana", carries: 17, yards: 141, film: "6a9d168e347e12181b85872d" },
-  { date: "Sep 10", opponent: "Amundsen", carries: 12, yards: 126, film: "6aa3d81bab57619b82e67199" },
-  { date: "Sep 19", opponent: "Lane Tech", carries: 8, yards: 114, film: "6ac251d2253121dce2ce6f2e" },
-  { date: "Sep 24", opponent: "Lincoln Park", carries: 19, yards: 100 },
-  { date: "Oct 1", opponent: "Whitney Young", carries: 21, yards: 234 },
-  { date: "Oct 10", opponent: "Kenwood", carries: 13, yards: 76 },
-  { date: "Oct 16", opponent: "Taft", carries: 21, yards: 220 },
+  { date: "Aug 28", opponent: "Shepard", result: "Lost 7-6", carries: 9, yards: 156, film: "6a941f8ee945d1cb43e14539" },
+  { date: "Sep 4", opponent: "Roxana", result: "Won 34-29", carries: 17, yards: 141, film: "6a9d168e347e12181b85872d" },
+  { date: "Sep 10", opponent: "Amundsen", result: "Won 48-20", carries: 12, yards: 126, film: "6aa3d81bab57619b82e67199" },
+  { date: "Sep 19", opponent: "Lane Tech", result: "Lost 28-22", carries: 8, yards: 114, film: "6ac251d2253121dce2ce6f2e" },
+  { date: "Sep 24", opponent: "Lincoln Park", result: "Won 30-10", carries: 19, yards: 100 },
+  { date: "Oct 1", opponent: "Whitney Young", result: "Lost 13-12", carries: 21, yards: 234 },
+  { date: "Oct 10", opponent: "Kenwood", result: "Lost 38-6", carries: 13, yards: 76 },
+  { date: "Oct 16", opponent: "Taft", result: "Won 28-14", carries: 21, yards: 220 },
 ];
 
 // Totals are computed so they can never disagree with the game log.

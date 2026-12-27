@@ -1,6 +1,9 @@
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 import YearFilm from "@/components/YearFilm";
+import News from "@/components/News";
+import Ticker from "@/components/Ticker";
+import { getStories } from "@/lib/news";
 import SeasonChart from "@/components/SeasonChart";
 import HeroVideo from "@/components/HeroVideo";
 import {
@@ -12,16 +15,21 @@ const offerList = new Intl.ListFormat("en-US").format(offers.map((o) => o.school
 const quoteStart = press[0].quote.slice(0, press[0].quote.lastIndexOf(press[0].pop));
 const num = (n: number) => n.toLocaleString("en-US");
 
-export default function Home() {
+export const revalidate = 300;
+
+export default async function Home() {
+  const stories = await getStories();
   return (
     <>
       <a className="skip" href="#season">Skip to season stats</a>
+      <Ticker stories={stories.filter((s) => s.ticker)} />
       <main>
         <section className={heroVideo ? "hero has-video" : heroPhoto ? "hero has-photo" : "hero"}>
           <nav className="nav wrap" aria-label="Page">
             <a href="#film">Film</a>
             <a href="#about">About</a>
             <a href="#season">Season</a>
+            <a href="#news">News</a>
             <a href="#offers">Offers</a>
             <a href="#contact">Contact</a>
           </nav>
@@ -107,6 +115,13 @@ export default function Home() {
             <p className="source">
               Stats from <a href={maxprepsUrl} target="_blank" rel="noopener noreferrer">MaxPreps</a>, entered by his coach.
             </p>
+          </div>
+        </section>
+
+        <section id="news" className="news">
+          <div className="wrap">
+            <h2>The latest on Eric</h2>
+            <News stories={stories} />
           </div>
         </section>
 
