@@ -20,9 +20,9 @@ export const heroPhoto: string | null = null;
 
 // Portrait in the About section. Replace the file in /public to swap it.
 export const portrait = {
-  src: "/eric-portrait.jpg",
-  width: 960,
-  height: 1240,
+  src: "/eric-helmet-up.jpg",
+  width: 1440,
+  height: 1860,
   alt: "Eric Henderson Jr. on the sideline in his red number 5 Bulls jersey, helmet pushed up",
 };
 
@@ -105,7 +105,7 @@ export const press = [
     outlet: "Chicago Sun-Times",
     date: "September 25, 2026",
     quote:
-      "Even if the first defender is there, I have to break a tackle and make more yards.",
+      "Even if the first defender is there, I\u00a0have to break a tackle and make more yards.",
     link: "https://chicago.suntimes.com/high-school-football/2026/09/24/bulls-prep-football-chicago-lincoln-park",
     linkText: "Read the Lincoln Park story",
   },
