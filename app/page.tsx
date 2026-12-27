@@ -2,10 +2,12 @@ import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 import HeroVideo from "@/components/HeroVideo";
 import {
-  athlete, film, filmEmbedUrl, games, heroPhoto, heroVideo, hudlUrl, maxprepsUrl, offers, press, season, totals,
+  athlete, facts, film, filmEmbedUrl, games, heroPhoto, heroVideo, hudlUrl, maxprepsUrl, offers, portrait, press, season, totals,
 } from "@/lib/athlete";
 
 const FIELD = 250; // yards across the season chart
+const yardsAgainst = (opponent: string) => games.find((g) => g.opponent === opponent)?.yards;
+const offerList = new Intl.ListFormat("en-US").format(offers.map((o) => o.school));
 const num = (n: number) => n.toLocaleString("en-US");
 
 export default function Home() {
@@ -15,6 +17,7 @@ export default function Home() {
       <main>
         <section className={heroVideo ? "hero has-video" : heroPhoto ? "hero has-photo" : "hero"}>
           <nav className="nav wrap" aria-label="Page">
+            <a href="#about">About</a>
             <a href="#season">Season</a>
             <a href="#film">Film</a>
             <a href="#offers">Offers</a>
@@ -36,6 +39,31 @@ export default function Home() {
             <div className="actions">
               <a className="btn btn-white" href="#film">Watch film</a>
               <a className="btn btn-line" href="#contact">Contact Eric&rsquo;s family</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="about">
+          <div className="wrap about-grid">
+            <Image src={portrait.src} width={portrait.width} height={portrait.height} alt={portrait.alt}
+              sizes="(min-width: 640px) 440px, 100vw" className="portrait" />
+            <div className="about-copy">
+              <h2>About Eric</h2>
+              <p>
+                Eric Henderson Jr. is a junior running back at {athlete.school} in {athlete.city}.
+                He wears number {athlete.jersey} and graduates in {athlete.classYear}.
+              </p>
+              <p>
+                In October, Kenwood held him to {yardsAgainst("Kenwood")} yards, his lowest total of the
+                season. Six days later he ran for {yardsAgainst("Taft")} yards and three touchdowns
+                in a 28-14 win over Taft.
+              </p>
+              <p>He has offers from {offerList}.</p>
+              <dl>
+                {facts.map((f) => (
+                  <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>
+                ))}
+              </dl>
             </div>
           </div>
         </section>

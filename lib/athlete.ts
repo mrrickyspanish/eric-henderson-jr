@@ -18,6 +18,14 @@ export const athlete = {
 // The hero switches to the photo layout by itself.
 export const heroPhoto: string | null = null;
 
+// Portrait in the About section. Replace the file in /public to swap it.
+export const portrait = {
+  src: "/eric-portrait.jpg",
+  width: 770,
+  height: 1000,
+  alt: "Eric Henderson Jr. on the sideline in his red number 5 Bulls jersey, helmet pushed up",
+};
+
 // Silent background loop in the hero. Set to null to go back to the number 5.
 export const heroVideo: { src: string; poster: string } | null = {
   src: "/hero.mp4",
@@ -72,6 +80,14 @@ export const offers = [
   { school: "Dartmouth", detail: "Ivy League" },
   { school: "Memphis", detail: "American Conference" },
   { school: "Western Kentucky", detail: "Conference USA" },
+];
+
+// Quick facts beside the bio. Add a line here (GPA, 40 time, bench) once Eric confirms it.
+export const facts = [
+  { label: "Position", value: athlete.position },
+  { label: "Class", value: String(athlete.classYear) },
+  { label: "Height", value: athlete.height },
+  { label: "Weight", value: athlete.weight },
 ];
 
 export const press = [
