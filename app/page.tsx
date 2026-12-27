@@ -46,11 +46,11 @@ export default function Home() {
         <section id="film" className="film">
           <div className="wrap film-stage">
             <Image src={cutout.src} width={cutout.width} height={cutout.height} alt={cutout.alt}
-              sizes="(min-width: 640px) 45vw, 90vw" className="cutout" />
-            <h2>{film.title}</h2>
+              sizes="(min-width: 640px) 45vw, 65vw" className="cutout" />
+            <h2><span className="year">2026</span> <span className="what">season highlights</span></h2>
             <div className="film-front">
               <iframe src={hudlEmbed(film.id)} title={`Eric Henderson Jr., ${film.title}`} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
-              <a className="btn btn-red" href={hudlUrl} target="_blank" rel="noopener noreferrer">See all film on Hudl</a>
+              <a className="film-link" href={hudlUrl} target="_blank" rel="noopener noreferrer">See all film on Hudl</a>
             </div>
           </div>
         </section>
