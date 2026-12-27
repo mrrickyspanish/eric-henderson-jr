@@ -35,10 +35,10 @@ export const heroVideo: { src: string; poster: string } | null = {
 export const hudlUrl = "https://www.hudl.com/profile/24342440/Eric-Henderson";
 // Featured reel. To swap it, paste the last part of the new Hudl video link into `id`.
 export const film = {
-  id: "6ac29cc0944ebca53723fd91",
-  title: "Midseason highlights, 2026",
+  id: "6aee5a78cb03741bc9b585b3",
+  title: "2026 season highlights",
 };
-export const filmEmbedUrl = `https://www.hudl.com/embed/video/3/24342440/${film.id}`;
+export const hudlEmbed = (id: string) => `https://www.hudl.com/embed/video/3/24342440/${id}`;
 export const maxprepsUrl =
   "https://www.maxpreps.com/il/chicago/bulls-college-prep-bulls/athletes/eric-henderson/?careerid=60tptpil8soh1";
 
@@ -54,14 +54,16 @@ export type Game = {
   opponent: string;
   carries: number;
   yards: number;
+  // Last part of the Hudl video link. Add it and the game becomes playable.
+  film?: string;
 };
 
 export const games: Game[] = [
-  { date: "Aug 20", opponent: "Chicago Hope", carries: 12, yards: 102 },
-  { date: "Aug 28", opponent: "Shepard", carries: 9, yards: 156 },
-  { date: "Sep 4", opponent: "Roxana", carries: 17, yards: 141 },
-  { date: "Sep 10", opponent: "Amundsen", carries: 12, yards: 126 },
-  { date: "Sep 19", opponent: "Lane Tech", carries: 8, yards: 114 },
+  { date: "Aug 20", opponent: "Chicago Hope", carries: 12, yards: 102, film: "6a8b7caadd16380e190f98d7" },
+  { date: "Aug 28", opponent: "Shepard", carries: 9, yards: 156, film: "6a941f8ee945d1cb43e14539" },
+  { date: "Sep 4", opponent: "Roxana", carries: 17, yards: 141, film: "6a9d168e347e12181b85872d" },
+  { date: "Sep 10", opponent: "Amundsen", carries: 12, yards: 126, film: "6aa3d81bab57619b82e67199" },
+  { date: "Sep 19", opponent: "Lane Tech", carries: 8, yards: 114, film: "6ac251d2253121dce2ce6f2e" },
   { date: "Sep 24", opponent: "Lincoln Park", carries: 19, yards: 100 },
   { date: "Oct 1", opponent: "Whitney Young", carries: 21, yards: 234 },
   { date: "Oct 10", opponent: "Kenwood", carries: 13, yards: 76 },

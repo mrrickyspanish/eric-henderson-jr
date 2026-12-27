@@ -73,17 +73,22 @@ h1 { font-size:clamp(5rem,17.5vw,15.5rem); line-height:.8; }
   repeating-linear-gradient(90deg,#cfd4d9 0 1px,transparent 1px 8%),var(--mist); }
 .run { height:52px; background:var(--red); color:#fff; display:flex; align-items:center; justify-content:flex-end; padding-right:14px; flex:none; transform-origin:left; }
 .run b { font:900 2.1rem/1 var(--font-display),sans-serif; }
+.playable { justify-content:space-between; padding-left:14px; cursor:pointer; text-align:left; }
+.playable:hover,.playable[aria-expanded=true] { background:var(--black); }
+.playable:focus-visible { outline-color:var(--black); }
+.watch { display:inline-flex; align-items:center; gap:9px; font-weight:700; font-size:1.0625rem; }
+.mini { background:var(--black); padding:clamp(10px,1.4vw,18px); }
+.mini iframe { display:block; width:100%; max-width:820px; margin-inline:auto; aspect-ratio:16/9; border:0; background:#1b2229; }
 .run.short { background:var(--slate); }
 .source { margin-top:1.4rem; color:var(--slate); font-size:1rem; }
 @media (prefers-reduced-motion:no-preference) {
   @supports (animation-timeline:view()) {
     .run { animation:gain linear both; animation-timeline:view(); animation-range:entry 0% cover 28%; }
-    @keyframes gain { from { transform:scaleX(.15); } to { transform:none; } }
+    @keyframes gain { from { clip-path:inset(0 85% 0 0); } to { clip-path:inset(0); } }
   }
 }
 
-.film { background:var(--black); color:#fff; padding-block:clamp(72px,9vw,124px); }
-.film-grid { display:grid; gap:clamp(64px,8vw,104px); }
+.film,.quote { background:var(--black); color:#fff; padding-block:clamp(72px,9vw,124px); }
 .film-player iframe { display:block; width:100%; aspect-ratio:16/9; border:0; background:#1b2229; margin-block:clamp(24px,3vw,40px) 24px; }
 blockquote p { font-size:clamp(2.6rem,6.6vw,5.6rem); max-width:16em; }
 blockquote footer { margin-top:1.6rem; max-width:44em; }
@@ -115,7 +120,7 @@ blockquote footer { margin-top:1.6rem; max-width:44em; }
 .foot .wrap { display:flex; flex-wrap:wrap; gap:8px 36px; } .foot a { text-decoration:underline; }
 .foot .wrap span:first-child { font-weight:700; margin-right:auto; }
 .plain { padding-block:96px; } .plain h1 { font-size:clamp(3.5rem,9vw,7rem); } .plain p { max-width:38em; margin-top:1.4rem; } .plain a { text-decoration:underline; }
-.film a:not(.btn),.source a { text-decoration:underline; }
+.quote a,.source a { text-decoration:underline; }
 
 @media (min-width:640px) { .has-video h1 { font-size:clamp(5rem,9.6vw,9rem); } .has-video .hero-copy { padding-bottom:56px; } }
 @media (min-width:640px) { .two { grid-template-columns:1fr 1fr; } }
@@ -123,7 +128,7 @@ blockquote footer { margin-top:1.6rem; max-width:44em; }
 @media (max-width:639px) {
   .chart-head,.row { grid-template-columns:1fr; } .chart-head > span { display:none; }
   .who { flex-direction:row; justify-content:space-between; align-items:baseline; padding-block:14px 5px; }
-  .run { height:44px; } .run b { font-size:1.8rem; }
+  .run { height:48px; padding-right:10px; } .playable { padding-left:10px; } .watch { gap:6px; font-size:1rem; } .watch svg { width:13px; } .run b { font-size:1.8rem; }
   .hero-number { top:36%; }
   /* Phones: footage on top at close to its own shape, name on the field below. */
   .has-video { min-height:0; }
@@ -137,3 +142,4 @@ blockquote footer { margin-top:1.6rem; max-width:44em; }
   .nav { gap:clamp(10px,4vw,18px); font-size:1rem; }
   .kinds span { padding:13px 10px; font-size:1rem; }
 }
+@media (max-width:359px) { .watch { font-size:.9375rem; gap:4px; } .run b { font-size:1.55rem; } .run { padding-right:7px; } .playable { padding-left:7px; } }

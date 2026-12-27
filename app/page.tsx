@@ -1,11 +1,11 @@
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
+import SeasonChart from "@/components/SeasonChart";
 import HeroVideo from "@/components/HeroVideo";
 import {
-  athlete, facts, film, filmEmbedUrl, games, heroPhoto, heroVideo, hudlUrl, maxprepsUrl, offers, portrait, press, season, totals,
+  athlete, facts, film, games, hudlEmbed, heroPhoto, heroVideo, hudlUrl, maxprepsUrl, offers, portrait, press, season, totals,
 } from "@/lib/athlete";
 
-const FIELD = 250; // yards across the season chart
 const yardsAgainst = (opponent: string) => games.find((g) => g.opponent === opponent)?.yards;
 const offerList = new Intl.ListFormat("en-US").format(offers.map((o) => o.school));
 const num = (n: number) => n.toLocaleString("en-US");
@@ -17,9 +17,9 @@ export default function Home() {
       <main>
         <section className={heroVideo ? "hero has-video" : heroPhoto ? "hero has-photo" : "hero"}>
           <nav className="nav wrap" aria-label="Page">
+            <a href="#film">Film</a>
             <a href="#about">About</a>
             <a href="#season">Season</a>
-            <a href="#film">Film</a>
             <a href="#offers">Offers</a>
             <a href="#contact">Contact</a>
           </nav>
@@ -40,6 +40,14 @@ export default function Home() {
               <a className="btn btn-white" href="#film">Watch film</a>
               <a className="btn btn-line" href="#contact">Contact Eric&rsquo;s family</a>
             </div>
+          </div>
+        </section>
+
+        <section id="film" className="film">
+          <div className="wrap film-player">
+            <h2>{film.title}</h2>
+            <iframe src={hudlEmbed(film.id)} title={`Eric Henderson Jr., ${film.title}`} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+            <a className="btn btn-red" href={hudlUrl} target="_blank" rel="noopener noreferrer">See all film on Hudl</a>
           </div>
         </section>
 
@@ -74,40 +82,19 @@ export default function Home() {
             <p className="lede">
               He cleared 100 in {totals.hundredGames} of them. That is{" "}
               {(totals.yards / totals.carries).toFixed(1)} yards a carry
-              and {season.touchdowns} total touchdowns as a junior.
+              and {season.touchdowns} total touchdowns as a junior. Tap a bar marked
+              Watch to see that game.
             </p>
 
-            <div className="chart" role="table" aria-label="Rushing yards by game, 2026">
-              <div className="chart-head" aria-hidden="true">
-                <span /><div className="scale"><i style={{ left: "40%" }}>100 yards</i><i style={{ left: "80%" }}>200</i></div>
-              </div>
-              {games.map((g) => (
-                <div className="row" role="row" key={g.date}>
-                  <div className="who" role="rowheader">
-                    <strong>{g.opponent}</strong>
-                    <span>{g.date}, {g.carries} carries</span>
-                  </div>
-                  <div className="lane" role="cell">
-                    <div className={g.yards >= 100 ? "run" : "run short"} style={{ width: `${(g.yards / FIELD) * 100}%` }}>
-                      <b>{g.yards}<span className="sr"> yards</span></b>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <SeasonChart />
             <p className="source">
               Stats from <a href={maxprepsUrl} target="_blank" rel="noopener noreferrer">MaxPreps</a>, entered by his coach.
             </p>
           </div>
         </section>
 
-        <section id="film" className="film">
-          <div className="wrap film-grid">
-            <div className="film-player">
-              <h2>{film.title}</h2>
-              <iframe src={filmEmbedUrl} title={`Eric Henderson Jr., ${film.title}`} loading="lazy" allow="fullscreen; picture-in-picture" allowFullScreen />
-              <a className="btn btn-red" href={hudlUrl} target="_blank" rel="noopener noreferrer">See all film on Hudl</a>
-            </div>
+        <section className="quote">
+          <div className="wrap">
             <blockquote>
               <p>&ldquo;{press[0].quote}&rdquo;</p>
               <footer>
