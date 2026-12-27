@@ -21,8 +21,8 @@ export const heroPhoto: string | null = null;
 // Portrait in the About section. Replace the file in /public to swap it.
 export const portrait = {
   src: "/eric-portrait.jpg",
-  width: 770,
-  height: 1000,
+  width: 960,
+  height: 1240,
   alt: "Eric Henderson Jr. on the sideline in his red number 5 Bulls jersey, helmet pushed up",
 };
 

@@ -56,9 +56,18 @@ export default function Home() {
         </section>
 
         <section id="about" className="about">
-          <div className="wrap about-grid">
-            <Image src={portrait.src} width={portrait.width} height={portrait.height} alt={portrait.alt}
-              sizes="(min-width: 640px) 440px, 100vw" className="portrait" />
+          <div className="about-grid">
+            <div className="about-photo">
+              <Image src={portrait.src} width={portrait.width} height={portrait.height} alt={portrait.alt}
+                sizes="(min-width: 1440px) 640px, (min-width: 640px) 44vw, 100vw" className="portrait" />
+              <blockquote>
+                <p>&ldquo;{press[0].quote}&rdquo;</p>
+                <footer>
+                  Eric to the {press[0].outlet}, {press[0].date}.{" "}
+                  <a href={press[0].link} target="_blank" rel="noopener noreferrer">{press[0].linkText}</a>
+                </footer>
+              </blockquote>
+            </div>
             <div className="about-copy">
               <h2>About Eric</h2>
               <p>
@@ -94,18 +103,6 @@ export default function Home() {
             <p className="source">
               Stats from <a href={maxprepsUrl} target="_blank" rel="noopener noreferrer">MaxPreps</a>, entered by his coach.
             </p>
-          </div>
-        </section>
-
-        <section className="quote">
-          <div className="wrap">
-            <blockquote>
-              <p>&ldquo;{press[0].quote}&rdquo;</p>
-              <footer>
-                Eric to the {press[0].outlet}, {press[0].date}.{" "}
-                <a href={press[0].link} target="_blank" rel="noopener noreferrer">{press[0].linkText}</a>
-              </footer>
-            </blockquote>
           </div>
         </section>
 

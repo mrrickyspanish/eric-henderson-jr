@@ -49,15 +49,27 @@ h1 { font-size:clamp(5rem,17.5vw,15.5rem); line-height:.8; }
 .actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:2rem; }
 
 .about { background:var(--mist); }
-.about-grid { display:grid; gap:36px; padding-block:clamp(56px,8vw,112px); }
-.portrait { display:block; width:100%; height:auto; }
+/* The photo fills the section edge to edge, so it is larger without adding height. */
+.about-photo { position:relative; overflow:hidden; background:var(--black); color:#fff; aspect-ratio:81/100; }
+.portrait { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 100%; }
+.about-photo::after { content:""; position:absolute; inset:48% 0 0; background:linear-gradient(transparent,rgba(8,12,16,.82) 52%,rgba(8,12,16,.95)); }
+.about-photo blockquote { position:absolute; z-index:1; inset:auto 0 0; padding:0 clamp(16px,4vw,40px) clamp(14px,2vw,30px) clamp(20px,4vw,48px); }
+.about-photo blockquote p { font-size:clamp(1.3rem,6.7vw,2.1rem); line-height:.98; max-width:13.6em; text-wrap:balance; }
+.about-photo footer { margin-top:.6rem; font-size:.875rem; line-height:1.4; text-wrap:pretty; }
+.about-photo footer a { text-decoration:underline; }
+.about-copy { padding:34px clamp(20px,4vw,48px) 52px; }
 .about-copy p { font-size:clamp(1.15rem,1.6vw,1.35rem); max-width:33em; margin-top:1.1rem; text-wrap:pretty; }
 .about-copy h2 + p { margin-top:1.6rem; }
 .about dl { display:grid; grid-template-columns:auto auto; justify-content:start; gap:22px clamp(32px,12vw,72px); margin-top:2.4rem; padding-top:1.8rem; border-top:3px solid var(--black); }
 .about dt { color:var(--slate); font-size:1rem; }
 .about dd { white-space:nowrap; font:900 clamp(1.9rem,2.7vw,2.5rem)/1 var(--font-display),sans-serif; margin-top:6px; }
-@media (min-width:640px) { .about-grid { grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(32px,6vw,88px); align-items:center; } }
-@media (min-width:1100px) { .about-grid { grid-template-columns:440px 1fr; } }
+@media (min-width:640px) {
+  .about-grid { display:grid; grid-template-columns:minmax(0,44fr) minmax(0,56fr); max-width:1440px; margin-inline:auto; }
+  .about-photo { aspect-ratio:auto; }
+  .portrait { position:absolute; inset:0; object-position:72% 45%; }
+  .about-photo blockquote p { font-size:clamp(1.5rem,2.75vw,2.5rem); }
+  .about-copy { align-self:center; padding:clamp(40px,6.4vw,104px) clamp(24px,4vw,48px) clamp(40px,6.4vw,104px) clamp(32px,5.5vw,80px); }
+}
 @media (min-width:1100px) { .about dl { grid-template-columns:auto auto auto auto; justify-content:space-between; } }
 
 /* Season: every game is a run up the same field. */
@@ -88,7 +100,7 @@ h1 { font-size:clamp(5rem,17.5vw,15.5rem); line-height:.8; }
   }
 }
 
-.film,.quote { background:var(--black); color:#fff; padding-block:clamp(72px,9vw,124px); }
+.film { background:var(--black); color:#fff; padding-block:clamp(72px,9vw,124px); }
 /* Season reel. On phones the whole thing (year, Eric, title, reel, link) fits one screen:
    --f is 1% of the width, and shrinks on short screens so the reel is never pushed off. */
 .film { --f:max(.62vw,min(1vw,calc((100svh - 50.7vw - 72px)/82))); position:relative; isolation:isolate; overflow:hidden; padding:0; }
@@ -110,7 +122,7 @@ h1 { font-size:clamp(5rem,17.5vw,15.5rem); line-height:.8; }
 blockquote p { font-size:clamp(2.6rem,6.6vw,5.6rem); max-width:16em; }
 blockquote footer { margin-top:1.6rem; max-width:44em; }
 
-.offers { padding-block:clamp(72px,9vw,124px); }
+.offers { background:var(--mist); padding-block:clamp(72px,9vw,124px); }
 .offers ul { margin-top:clamp(24px,3vw,40px); border-top:3px solid var(--black); }
 .offers li { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 24px; padding-block:22px; border-bottom:3px solid var(--black); }
 .offers strong { font-size:clamp(2.5rem,6vw,4.6rem); color:var(--red); }
@@ -137,7 +149,7 @@ blockquote footer { margin-top:1.6rem; max-width:44em; }
 .foot .wrap { display:flex; flex-wrap:wrap; gap:8px 36px; } .foot a { text-decoration:underline; }
 .foot .wrap span:first-child { font-weight:700; margin-right:auto; }
 .plain { padding-block:96px; } .plain h1 { font-size:clamp(3.5rem,9vw,7rem); } .plain p { max-width:38em; margin-top:1.4rem; } .plain a { text-decoration:underline; }
-.quote a,.source a { text-decoration:underline; }
+.source a { text-decoration:underline; }
 
 @media (min-width:640px) { .has-video h1 { font-size:clamp(5rem,9.6vw,9rem); } .has-video .hero-copy { padding-bottom:56px; } }
 @media (min-width:640px) { .two { grid-template-columns:1fr 1fr; } }
