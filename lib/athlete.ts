@@ -26,6 +26,14 @@ export const portrait = {
   alt: "Eric Henderson Jr. on the sideline in his red number 5 Bulls jersey, helmet pushed up",
 };
 
+// Transparent cutout that stands behind the season reel.
+export const cutout = {
+  src: "/eric-cutout.webp",
+  width: 860,
+  height: 1298,
+  alt: "Eric Henderson Jr. in his number 5 Bulls jersey, helmet pushed up",
+};
+
 // Silent background loop in the hero. Set to null to go back to the number 5.
 export const heroVideo: { src: string; poster: string } | null = {
   src: "/hero.mp4",

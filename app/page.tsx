@@ -3,7 +3,7 @@ import ContactForm from "@/components/ContactForm";
 import SeasonChart from "@/components/SeasonChart";
 import HeroVideo from "@/components/HeroVideo";
 import {
-  athlete, facts, film, games, hudlEmbed, heroPhoto, heroVideo, hudlUrl, maxprepsUrl, offers, portrait, press, season, totals,
+  athlete, cutout, facts, film, games, hudlEmbed, heroPhoto, heroVideo, hudlUrl, maxprepsUrl, offers, portrait, press, season, totals,
 } from "@/lib/athlete";
 
 const yardsAgainst = (opponent: string) => games.find((g) => g.opponent === opponent)?.yards;
@@ -44,10 +44,14 @@ export default function Home() {
         </section>
 
         <section id="film" className="film">
-          <div className="wrap film-player">
+          <div className="wrap film-stage">
+            <Image src={cutout.src} width={cutout.width} height={cutout.height} alt={cutout.alt}
+              sizes="(min-width: 640px) 45vw, 90vw" className="cutout" />
             <h2>{film.title}</h2>
-            <iframe src={hudlEmbed(film.id)} title={`Eric Henderson Jr., ${film.title}`} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
-            <a className="btn btn-red" href={hudlUrl} target="_blank" rel="noopener noreferrer">See all film on Hudl</a>
+            <div className="film-front">
+              <iframe src={hudlEmbed(film.id)} title={`Eric Henderson Jr., ${film.title}`} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+              <a className="btn btn-red" href={hudlUrl} target="_blank" rel="noopener noreferrer">See all film on Hudl</a>
+            </div>
           </div>
         </section>
 
