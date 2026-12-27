@@ -49,16 +49,18 @@ h1 { font-size:clamp(5rem,17.5vw,15.5rem); line-height:.8; }
 .actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:2rem; }
 
 .about { background:var(--mist); }
-/* Frozen photo: the image is fixed to the screen and .about-photo is a window onto it.
-   The quote moves with the page, then the About panel slides up over the photo. */
-.about-photo { position:relative; height:max(440px,78svh); clip-path:inset(0); background:var(--black); color:#fff; }
-.portrait { position:fixed; top:0; left:0; width:100%; height:100vh; height:100lvh; object-fit:cover; object-position:78% 0; }
-.about-photo::after { content:""; position:absolute; inset:45% 0 0; background:linear-gradient(transparent,rgba(8,12,16,.82) 58%,rgba(8,12,16,.95)); }
-.about-photo blockquote { position:absolute; z-index:1; inset:auto 0 0; padding:0 clamp(16px,4vw,40px) clamp(14px,2vw,30px) clamp(20px,4vw,48px); }
-.about-photo blockquote p { font-size:clamp(1.3rem,6.7vw,2.1rem); line-height:.98; max-width:13.6em; text-wrap:balance; }
-.about-photo footer { margin-top:.6rem; font-size:.875rem; line-height:1.4; text-wrap:pretty; }
-.about-photo footer a { text-decoration:underline; }
-.about-copy { position:relative; background:var(--mist); padding:34px clamp(20px,4vw,48px) 52px; }
+/* The photo scrolls in like any section, locks once it fills the screen (sticky),
+   then the quote and the About panel slide up over it. */
+.about-grid { --screen:100vh; }
+@supports (height:100lvh) { .about-grid { --screen:100lvh; } }
+.about-photo { position:sticky; top:0; height:var(--screen); background:var(--black); }
+.portrait { display:block; width:100%; height:100%; object-fit:cover; object-position:78% 0; }
+.about-quote { position:relative; z-index:1; height:var(--screen); margin-top:calc(var(--screen)*-1); display:flex; align-items:flex-end; color:#fff; background:linear-gradient(transparent 48%,rgba(8,12,16,.82) 78%,rgba(8,12,16,.95)); }
+.about-quote blockquote { padding:0 clamp(16px,4vw,40px) calc(22px + var(--screen) - 100svh) clamp(20px,4vw,48px); }
+.about-quote blockquote p { font-size:clamp(1.3rem,6.7vw,2.1rem); line-height:.98; max-width:13.6em; text-wrap:balance; }
+.about-quote footer { margin-top:.6rem; font-size:.875rem; line-height:1.4; text-wrap:pretty; }
+.about-quote footer a { text-decoration:underline; }
+.about-copy { position:relative; z-index:2; background:var(--mist); padding:34px clamp(20px,4vw,48px) 52px; }
 .about-copy p { font-size:clamp(1.15rem,1.6vw,1.35rem); max-width:33em; margin-top:1.1rem; text-wrap:pretty; }
 .about-copy h2 + p { margin-top:1.6rem; }
 .about dl { display:grid; grid-template-columns:auto auto; justify-content:start; gap:22px clamp(32px,12vw,72px); margin-top:2.4rem; padding-top:1.8rem; border-top:3px solid var(--black); }
@@ -66,17 +68,24 @@ h1 { font-size:clamp(5rem,17.5vw,15.5rem); line-height:.8; }
 .about dd { white-space:nowrap; font:900 clamp(1.9rem,2.7vw,2.5rem)/1 var(--font-display),sans-serif; margin-top:6px; }
 @media (min-width:640px) {
   .about-grid { display:grid; grid-template-columns:minmax(0,44fr) minmax(0,56fr); max-width:1440px; margin-inline:auto; }
-  .about-photo { height:auto; }
-  .portrait { left:max(0px,calc((100vw - 1440px)/2)); width:min(44vw,634px); object-position:66% 0; }
-  .about-photo blockquote p { font-size:clamp(1.5rem,2.75vw,2.5rem); }
-  .about-copy { align-self:center; padding:clamp(40px,6.4vw,104px) clamp(24px,4vw,48px) clamp(40px,6.4vw,104px) clamp(32px,5.5vw,80px); }
+  .about-photo { position:relative; top:auto; height:auto; grid-area:1/1; overflow:hidden; }
+  .portrait { position:absolute; inset:0; object-position:66% 30%; }
+  .about-quote { grid-area:1/1; height:auto; margin:0; }
+  .about-quote blockquote { padding-bottom:clamp(14px,2vw,30px); }
+  .about-quote blockquote p { font-size:clamp(1.5rem,2.75vw,2.5rem); }
+  .about-copy { grid-area:1/2; align-self:center; padding:clamp(40px,6.4vw,104px) clamp(24px,4vw,48px) clamp(40px,6.4vw,104px) clamp(32px,5.5vw,80px); }
 }
 @media (min-width:1100px) { .about dl { grid-template-columns:auto auto auto auto; justify-content:space-between; } }
 
-@media (prefers-reduced-motion:reduce) { .portrait { position:absolute; left:0; width:100%; height:100%; } }
+/* Tablet and up: the whole section fills the screen, locks, and the stats slide over it. */
+@media (min-width:640px) and (min-height:740px) {
+  .about { position:sticky; top:0; }
+  .about-grid { min-height:100vh; }
+  .about ~ section { position:relative; z-index:1; }
+}
 
 /* Season: every game is a run up the same field. */
-.season { padding-block:clamp(72px,10vw,136px); }
+.season { background:var(--white); padding-block:clamp(72px,10vw,136px); }
 .chart { margin-top:clamp(36px,5vw,64px); }
 .chart-head,.row { display:grid; grid-template-columns:210px 1fr; }
 .scale { position:relative; height:2rem; font-weight:600; color:var(--slate); }

@@ -60,6 +60,8 @@ export default function Home() {
             <div className="about-photo">
               <Image src={portrait.src} width={portrait.width} height={portrait.height} alt={portrait.alt}
                 sizes="(min-width: 1440px) 640px, (min-width: 640px) 44vw, 100vw" className="portrait" />
+            </div>
+            <div className="about-quote">
               <blockquote>
                 <p>&ldquo;{press[0].quote}&rdquo;</p>
                 <footer>
