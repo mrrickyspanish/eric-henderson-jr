@@ -34,6 +34,15 @@ export const cutout = {
   alt: "Eric Henderson Jr. smiling under his helmet in his black number 5 Bulls jersey",
 };
 
+// Full-width photo after the season chart. Captain role confirmed by his mom.
+export const captain = {
+  src: "/eric-captain.jpg",
+  width: 1156,
+  height: 1541,
+  title: "Team captain",
+  alt: "Eric Henderson Jr., number 5, walking onto the field arm in arm with two Bulls teammates",
+};
+
 // Photos from his family, shown after the bio. The first one is the big one.
 export const offField = [
   { src: "/eric-helicopter.jpg", width: 1080, height: 1300, caption: "",

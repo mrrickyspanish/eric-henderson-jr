@@ -236,3 +236,10 @@ blockquote footer { margin-top:1.6rem; max-width:44em; }
   .kinds span { padding:13px 10px; font-size:1rem; }
 }
 @media (max-width:359px) { .watch { font-size:.9375rem; gap:4px; } .run b { font-size:1.55rem; } .run { padding-right:7px; } .playable { padding-left:7px; } }
+
+/* Team captain photo: whole team walk on phones, helmets to waist on wide screens. */
+.captain { position:relative; background:var(--black); color:#fff; }
+.captain::before { content:""; position:absolute; inset:45% 0 0; z-index:1; background:linear-gradient(transparent,rgba(8,12,16,.88)); pointer-events:none; }
+.captain img { display:block; width:100%; max-width:1440px; height:auto; margin-inline:auto; aspect-ratio:4/5; object-fit:cover; object-position:50% 20%; }
+.captain h2 { position:absolute; z-index:2; inset:auto 0 0; max-width:1440px; margin-inline:auto; padding:0 clamp(20px,4vw,48px) clamp(24px,4vw,52px); font-size:clamp(3.4rem,9vw,8rem); }
+@media (min-width:760px) { .captain img { aspect-ratio:3/2; max-height:94vh; object-position:50% 9%; } }

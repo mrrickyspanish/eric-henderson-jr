@@ -7,7 +7,7 @@ import { getStories } from "@/lib/news";
 import SeasonChart from "@/components/SeasonChart";
 import HeroVideo from "@/components/HeroVideo";
 import {
-  athlete, cutout, facts, film, games, hudlEmbed, heroPhoto, heroVideo, hudlUrl, maxprepsUrl, offField, offers, portrait, press, season, totals,
+  athlete, captain, cutout, facts, film, games, hudlEmbed, heroPhoto, heroVideo, hudlUrl, maxprepsUrl, offField, offers, portrait, press, season, totals,
 } from "@/lib/athlete";
 
 const yardsAgainst = (opponent: string) => games.find((g) => g.opponent === opponent)?.yards;
@@ -129,6 +129,11 @@ export default async function Home() {
               Stats from <a href={maxprepsUrl} target="_blank" rel="noopener noreferrer">MaxPreps</a>, entered by his coach.
             </p>
           </div>
+        </section>
+
+        <section className="captain">
+          <Image src={captain.src} width={captain.width} height={captain.height} alt={captain.alt} sizes="(min-width: 1440px) 1440px, 100vw" />
+          <h2>{captain.title}</h2>
         </section>
 
         <section id="news" className="news">
