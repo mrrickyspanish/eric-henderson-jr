@@ -157,7 +157,20 @@ h1 { font-size:clamp(4rem,19.4vw,15.5rem); line-height:.8; }
 .film-stage .what { position:absolute; z-index:2; top:calc(var(--f)*43); left:5vw; width:min-content; }
 .cutout { position:absolute; z-index:1; top:calc(var(--f)*5.5); right:0; height:calc(var(--f)*93); width:auto; max-width:none; -webkit-mask-image:linear-gradient(#000 74%,transparent 90%); mask-image:linear-gradient(#000 74%,transparent 90%); }
 .film-front { position:relative; z-index:3; margin:calc(var(--f)*82) calc(5vw - clamp(20px,4vw,48px)) 0; }
-.film-front iframe { display:block; width:100%; aspect-ratio:16/9; border:0; background:#1b2229; box-shadow:0 0 0 3px var(--red); }
+.reel { position:relative; aspect-ratio:16/9; container-type:inline-size; background:var(--black); box-shadow:0 0 0 3px var(--red); }
+.reel iframe { display:block; width:100%; height:100%; border:0; }
+/* Loading screen: yard lines run past his number until the player is ready. */
+.reel-load { position:absolute; inset:0; overflow:hidden; background:var(--red); color:#fff; pointer-events:none; transition:opacity .35s,visibility 0s .35s; }
+.reel-load.done { opacity:0; visibility:hidden; }
+.reel-load i { --y:12.5cqw; position:absolute; inset:0 calc(var(--y)*-1) 0 0; animation:yards .55s linear infinite;
+  background:linear-gradient(90deg,rgba(255,255,255,.26) 3px,transparent 3px) 0 0/var(--y) 100%,
+    repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 3px,transparent 3px calc(var(--y)/5)) 0 0/var(--y) 4cqw repeat-x,
+    repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 3px,transparent 3px calc(var(--y)/5)) 0 100%/var(--y) 4cqw repeat-x; }
+.reel-load.done i { animation-play-state:paused; }
+.reel-load b { position:absolute; inset:0; display:grid; place-items:center; font:900 48cqw/.74 var(--font-display),sans-serif; }
+.reel-load span { position:absolute; left:4cqw; bottom:6.5cqw; font-weight:700; font-size:clamp(.875rem,3.6cqw,1.125rem); }
+@keyframes yards { to { transform:translateX(calc(var(--y)*-1)); } }
+@media (prefers-reduced-motion:reduce) { .reel-load i { animation:none; } }
 .film-link { display:inline-flex; align-items:center; min-height:48px; margin:8px 0 12px; font-weight:700; text-decoration:underline; }
 @media (min-width:640px) {
   .film-stage { display:grid; grid-template-columns:64fr 36fr; padding-block:clamp(36px,4vw,60px) 16px; }

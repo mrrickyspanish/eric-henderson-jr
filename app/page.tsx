@@ -1,6 +1,7 @@
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 import YearFilm from "@/components/YearFilm";
+import ReelFrame from "@/components/ReelFrame";
 import News from "@/components/News";
 import Ticker from "@/components/Ticker";
 import { getStories } from "@/lib/news";
@@ -59,7 +60,7 @@ export default async function Home() {
               sizes="(min-width: 640px) 45vw, 65vw" className="cutout" />
             <h2><span className="year">{heroVideo ? <><span className="sr">2026</span><YearFilm src={heroVideo.src} /></> : "2026"}</span> <span className="what">season highlights</span></h2>
             <div className="film-front">
-              <iframe src={hudlEmbed(film.id)} title={`Eric Henderson II, ${film.title}`} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+              <ReelFrame src={hudlEmbed(film.id)} title={`Eric Henderson II, ${film.title}`} jersey={athlete.jersey} />
               <a className="film-link" href={hudlUrl} target="_blank" rel="noopener noreferrer">See all film on Hudl</a>
             </div>
           </div>
