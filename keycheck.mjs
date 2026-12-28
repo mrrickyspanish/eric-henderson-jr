@@ -13,3 +13,11 @@ for (const [label, v] of [["as saved", raw], ["cleaned", k]]) {
     console.log("KEYCHECK", label, r.status, b.name ?? "ok", b.message ?? "", (b.data ?? []).map((d) => `${d.name}:${d.status}`).join(", "));
   } catch (e) { console.log("KEYCHECK", label, "could not send:", e.name); }
 }
+// Resend's own test inbox: proves the sender domain is accepted without emailing a person.
+try {
+  const r = await fetch("https://api.resend.com/emails", { method: "POST",
+    headers: { Authorization: `Bearer ${k}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: process.env.INQUIRY_FROM, to: ["delivered@resend.dev"], subject: "Sender check", text: "Sender check" }) });
+  const b = await r.json().catch(() => ({}));
+  console.log("KEYCHECK send", r.status, b.id ? "accepted" : `${b.name} ${b.message}`);
+} catch (e) { console.log("KEYCHECK send failed:", e.name); }
