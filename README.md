@@ -1,4 +1,4 @@
-# Eric Henderson Jr.
+# Eric Henderson II
 
 Next.js 14, Tailwind, Resend, deployed on Vercel.
 

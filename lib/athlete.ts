@@ -4,7 +4,7 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://erichendersonjr.com";
 
 export const athlete = {
-  name: "Eric Henderson Jr.",
+  name: "Eric Henderson II",
   position: "Running back",
   classYear: 2028,
   school: "Bulls College Prep",
@@ -23,7 +23,7 @@ export const portrait = {
   src: "/eric-helmet-up.jpg",
   width: 1440,
   height: 1860,
-  alt: "Eric Henderson Jr. on the sideline in his red number 5 Bulls jersey, helmet pushed up",
+  alt: "Eric Henderson II on the sideline in his red number 5 Bulls jersey, helmet pushed up",
 };
 
 // Transparent cutout that stands behind the season reel.
@@ -31,7 +31,7 @@ export const cutout = {
   src: "/eric-smile-cutout.webp",
   width: 608,
   height: 1281,
-  alt: "Eric Henderson Jr. smiling under his helmet in his black number 5 Bulls jersey",
+  alt: "Eric Henderson II smiling under his helmet in his black number 5 Bulls jersey",
 };
 
 // Full-width photo after the season chart. Captain role confirmed by his mom.
@@ -40,17 +40,17 @@ export const captain = {
   width: 1156,
   height: 1541,
   title: "Team captain",
-  alt: "Eric Henderson Jr., number 5, walking onto the field arm in arm with two Bulls teammates",
+  alt: "Eric Henderson II, number 5, walking onto the field arm in arm with two Bulls teammates",
 };
 
 // Photos from his family, shown after the bio. The first one is the big one.
 export const offField = [
   { src: "/eric-helicopter.jpg", width: 1080, height: 1300, caption: "",
-    alt: "Eric Henderson Jr. in full red uniform and helmet, flexing in the open door of a red helicopter" },
+    alt: "Eric Henderson II in full red uniform and helmet, flexing in the open door of a red helicopter" },
   { src: "/eric-carnell-tate.jpg", width: 850, height: 780, caption: "With NFL receiver Carnell Tate",
-    alt: "Eric Henderson Jr. in a Bulls Prep shirt standing next to Carnell Tate" },
+    alt: "Eric Henderson II in a Bulls Prep shirt standing next to Carnell Tate" },
   { src: "/eric-backpack.jpg", width: 570, height: 523, caption: "",
-    alt: "Eric Henderson Jr. smiling outside with his backpack on" },
+    alt: "Eric Henderson II smiling outside with his backpack on" },
 ];
 
 // Silent background loop in the hero. Set to null to go back to the number 5.

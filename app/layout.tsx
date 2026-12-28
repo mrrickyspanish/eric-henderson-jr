@@ -15,15 +15,15 @@ const body = localFont({
   weight: "400 700",
 });
 
-const title = "Eric Henderson Jr. | Running back, class of 2028";
+const title = "Eric Henderson II | Running back, class of 2028";
 const description = `${totals.yards.toLocaleString("en-US")} rushing yards in ${totals.games} games as a junior at Bulls College Prep, Chicago. Season stats, film and contact.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title,
   description,
-  openGraph: { title, description, url: "/", type: "profile", images: ["/share.png"] },
-  twitter: { card: "summary_large_image", title, description, images: ["/share.png"] },
+  openGraph: { title, description, url: "/", type: "profile", images: ["/share-ii.png"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/share-ii.png"] },
 };
 
 export const viewport: Viewport = { themeColor: "#CE1141" };

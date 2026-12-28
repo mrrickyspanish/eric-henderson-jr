@@ -1,4 +1,4 @@
-export const metadata = { title: "Privacy | Eric Henderson Jr." };
+export const metadata = { title: "Privacy | Eric Henderson II" };
 
 export default function PrivacyPage() {
   return (

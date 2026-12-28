@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
       to,
       cc,
       replyTo: email,
-      subject: `${kind}: ${organization} (${name}) about Eric Henderson Jr.`,
+      subject: `${kind}: ${organization} (${name}) about Eric Henderson II`,
       text: [
         `Type: ${kind}`, `Name: ${name}`, `Organization: ${organization}`,
         `Email: ${email}`, `Phone: ${phone || "not given"}`, "", message,

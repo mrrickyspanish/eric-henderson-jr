@@ -41,7 +41,7 @@ export default async function Home() {
             <span className="hero-number" aria-hidden="true">{athlete.jersey}</span>
           )}
           <div className="wrap hero-copy">
-            <h1><span>Eric</span> <span>Henderson Jr.</span></h1>
+            <h1><span>Eric</span> <span>Henderson II</span></h1>
             <p className="hero-line">
               {athlete.position}, class of {athlete.classYear}. {athlete.school}, {athlete.city}.
               {" "}{athlete.height}, {athlete.weight}.
@@ -59,7 +59,7 @@ export default async function Home() {
               sizes="(min-width: 640px) 45vw, 65vw" className="cutout" />
             <h2><span className="year">{heroVideo ? <><span className="sr">2026</span><YearFilm src={heroVideo.src} /></> : "2026"}</span> <span className="what">season highlights</span></h2>
             <div className="film-front">
-              <iframe src={hudlEmbed(film.id)} title={`Eric Henderson Jr., ${film.title}`} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+              <iframe src={hudlEmbed(film.id)} title={`Eric Henderson II, ${film.title}`} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
               <a className="film-link" href={hudlUrl} target="_blank" rel="noopener noreferrer">See all film on Hudl</a>
             </div>
           </div>
@@ -83,7 +83,7 @@ export default async function Home() {
             <div className="about-copy">
               <h2>About Eric</h2>
               <p>
-                Eric Henderson Jr. is a junior running back at {athlete.school} in {athlete.city}.
+                Eric Henderson II is a junior running back at {athlete.school} in {athlete.city}.
                 He wears number {athlete.jersey} and graduates in {athlete.classYear}.
               </p>
               <p>

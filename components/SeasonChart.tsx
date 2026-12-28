@@ -46,7 +46,7 @@ export default function SeasonChart() {
               </div>
               {g.film && isOpen && (
                 <div className="mini" id={panel}>
-                  <iframe src={hudlEmbed(g.film)} title={`Eric Henderson Jr. highlights against ${g.opponent}`}
+                  <iframe src={hudlEmbed(g.film)} title={`Eric Henderson II highlights against ${g.opponent}`}
                     allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
                 </div>
               )}
