@@ -85,7 +85,7 @@ export default async function Home() {
               <h2>About Eric</h2>
               <p>
                 Eric Henderson II is a junior running back at {athlete.school} in {athlete.city}.
-                He wears number {athlete.jersey} and graduates in {athlete.classYear}.
+                He wears number {athlete.jersey}, plays for {athlete.coach} and graduates in {athlete.classYear}.
               </p>
               <p>
                 In October, Kenwood held him to {yardsAgainst("Kenwood")} yards, his lowest total of the

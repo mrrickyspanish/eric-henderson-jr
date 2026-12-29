@@ -10,8 +10,10 @@ export const athlete = {
   school: "Bulls College Prep",
   city: "Chicago",
   jersey: "5",
-  height: "5'9\"",
-  weight: "155 lbs",
+  height: "5'10\"",
+  weight: "167 lbs",
+  // His high school coach, as RJ gave it (2026-12-29).
+  coach: "Coach Mike",
 };
 
 // Drop a file in /public and put its path here, e.g. "/eric-hero.jpg".
